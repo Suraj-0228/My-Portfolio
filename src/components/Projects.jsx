@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react'
+import { createPortal } from 'react-dom'
 import { FaGithub, FaExternalLinkAlt, FaCheck, FaExpand, FaTimes } from 'react-icons/fa'
 import { projects } from '../data/portfolio'
 
@@ -24,6 +25,15 @@ export default function Projects() {
     window.addEventListener('keydown', handleKeyDown)
     return () => window.removeEventListener('keydown', handleKeyDown)
   }, [])
+
+  useEffect(() => {
+    if (!modalProject) return
+    const prevOverflow = document.body.style.overflow
+    document.body.style.overflow = 'hidden'
+    return () => {
+      document.body.style.overflow = prevOverflow
+    }
+  }, [modalProject])
 
   return (
     <section id="projects" className="py-24 px-6 reveal">
@@ -159,69 +169,71 @@ export default function Projects() {
         </div>
       </div>
 
-      {/* Lightbox / Modal */}
-      {modalProject && (
-        <div
-          onClick={() => setModalProject(null)}
-          className="fixed inset-0 z-50 bg-black/85 backdrop-blur-md flex items-center justify-center p-4 sm:p-6"
-        >
+      {/* Lightbox / Modal (Portaled to document.body so parent transforms don't trap position:fixed) */}
+      {modalProject &&
+        createPortal(
           <div
-            onClick={(e) => e.stopPropagation()}
-            className="relative glass-card bg-[#0b0f19] border border-white/20 rounded-2xl max-w-4xl w-full max-h-[90vh] overflow-hidden flex flex-col shadow-2xl"
+            onClick={() => setModalProject(null)}
+            className="fixed inset-0 z-50 bg-black/85 backdrop-blur-md flex items-center justify-center p-4 sm:p-6"
           >
-            {/* Modal Header */}
-            <div className="flex items-center justify-between p-4 px-6 border-b border-white/10 bg-white/[0.02]">
-              <div>
-                <h4 className="font-bold text-slate-100 text-lg sm:text-xl">
-                  {modalProject.title}
-                </h4>
-                <p className="text-xs text-brand-cyan">{modalProject.subtitle}</p>
-              </div>
-              <button
-                onClick={() => setModalProject(null)}
-                className="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 text-slate-300 flex items-center justify-center transition-colors cursor-pointer"
-                aria-label="Close modal"
-              >
-                <FaTimes size={14} />
-              </button>
-            </div>
-
-            {/* Modal Body / Image */}
-            <div className="p-4 sm:p-6 overflow-y-auto max-h-[calc(90vh-140px)]">
-              <img
-                src={modalProject.image}
-                alt={modalProject.title}
-                className="w-full h-auto rounded-xl border border-white/10 shadow-lg object-contain"
-              />
-            </div>
-
-            {/* Modal Footer Links */}
-            <div className="flex items-center justify-between p-4 px-6 border-t border-white/10 bg-white/[0.02] text-xs">
-              <span className="text-slate-400">Press ESC or click outside to close</span>
-              <div className="flex items-center gap-3">
-                <a
-                  href={modalProject.github}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 font-semibold text-slate-200 hover:text-brand-cyan"
+            <div
+              onClick={(e) => e.stopPropagation()}
+              className="relative glass-card bg-[#0b0f19] border border-white/20 rounded-2xl max-w-5xl w-full max-h-[90vh] overflow-hidden flex flex-col shadow-2xl"
+            >
+              {/* Modal Header */}
+              <div className="flex items-center justify-between p-4 px-6 border-b border-white/10 bg-white/[0.02] shrink-0">
+                <div>
+                  <h4 className="font-bold text-slate-100 text-lg sm:text-xl">
+                    {modalProject.title}
+                  </h4>
+                  <p className="text-xs text-brand-cyan">{modalProject.subtitle}</p>
+                </div>
+                <button
+                  onClick={() => setModalProject(null)}
+                  className="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 text-slate-300 flex items-center justify-center transition-colors cursor-pointer"
+                  aria-label="Close modal"
                 >
-                  <FaGithub size={14} /> GitHub
-                </a>
-                {modalProject.live && (
+                  <FaTimes size={14} />
+                </button>
+              </div>
+
+              {/* Modal Body / Image */}
+              <div className="p-4 sm:p-6 flex-1 min-h-0 flex items-center justify-center overflow-hidden">
+                <img
+                  src={modalProject.image}
+                  alt={modalProject.title}
+                  className="max-w-full max-h-[calc(90vh-150px)] w-auto h-auto rounded-xl border border-white/10 shadow-lg object-contain"
+                />
+              </div>
+
+              {/* Modal Footer Links */}
+              <div className="flex items-center justify-between p-4 px-6 border-t border-white/10 bg-white/[0.02] text-xs shrink-0">
+                <span className="text-slate-400">Press ESC or click outside to close</span>
+                <div className="flex items-center gap-3">
                   <a
-                    href={modalProject.live}
+                    href={modalProject.github}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 font-semibold px-3 py-1 rounded-full bg-brand-cyan text-slate-900"
+                    className="inline-flex items-center gap-1.5 font-semibold text-slate-200 hover:text-brand-cyan"
                   >
-                    <FaExternalLinkAlt size={10} /> Open Live Site
+                    <FaGithub size={14} /> GitHub
                   </a>
-                )}
+                  {modalProject.live && (
+                    <a
+                      href={modalProject.live}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1.5 font-semibold px-3 py-1 rounded-full bg-brand-cyan text-slate-900"
+                    >
+                      <FaExternalLinkAlt size={10} /> Open Live Site
+                    </a>
+                  )}
+                </div>
               </div>
             </div>
-          </div>
-        </div>
-      )}
+          </div>,
+          document.body,
+        )}
     </section>
   )
 }

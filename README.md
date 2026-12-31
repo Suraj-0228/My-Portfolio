@@ -36,7 +36,7 @@ A high-fidelity, production-ready personal developer portfolio built with **Reac
 *   **Technologies & Frameworks at a Glance**: Quick-access horizontal pill bar for fast stack appraisal.
 
 ### 📊 4. Projects Showcase & Screenshot Lightbox
-*   **Featured Projects**: Detailed showcases for **Finoire** (MERN Stack Wealth Management), **Quizara** (PHP/MySQL LMS & Quiz Assessment Platform), and **TechNest** (Gadget E-Commerce Platform).
+*   **Featured Projects**: Detailed showcases for **Finoire** (MERN Stack Wealth Management), **Quizara** (PHP/MySQL LMS & Quiz Assessment Platform), and **GreenThumb Nursery** (MERN Botanical E-Commerce & P&L Platform).
 *   **High-Res Screenshot Lightbox**: Clicking any project preview opens a full-screen, high-resolution modal with project headers, GitHub source links, and Live Demo buttons. Dismissible via `ESC` or backdrop click.
 *   **Dual View Alternating Layout**: Responsive layout with tech tags, key feature bullet lists, and live deployment links.
 
@@ -73,7 +73,7 @@ My Portfolio/
 │   ├── projects/            # High-resolution dashboard screenshots
 │   │   ├── finoire.png      # Finoire dashboard screenshot
 │   │   ├── quizara.png      # Quizara dashboard screenshot
-│   │   └── technest.png     # TechNest dashboard screenshot
+│   │   └── greenthumb.png   # GreenThumb Nursery dashboard screenshot
 │   ├── favicon.svg          # Custom SVG favicon
 │   └── resume.pdf           # Downloadable Resume / CV
 │
